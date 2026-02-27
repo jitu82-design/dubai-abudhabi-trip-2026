@@ -1,0 +1,1170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dubai & Abu Dhabi · Family Itinerary 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --gold: #C9920A;
+  --gold-light: #F0C84A;
+  --gold-pale: #FDF6E3;
+  --teal: #0D5C63;
+  --teal-mid: #1A8A94;
+  --teal-light: #E0F4F6;
+  --dark: #0F1923;
+  --sand: #F7F0E6;
+  --white: #FFFFFF;
+  --text: #2A2A2A;
+  --muted: #7A7A7A;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--dark);
+  color: var(--text);
+  overflow-x: hidden;
+}
+
+/* ── HERO ── */
+.hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 60px 24px;
+  background:
+    linear-gradient(180deg, rgba(15,25,35,0.4) 0%, rgba(15,25,35,0.85) 70%, var(--dark) 100%),
+    url('https://images.unsplash.com/photo-1512453979798-5ea266f8880c?w=1600&q=80') center/cover no-repeat;
+  overflow: hidden;
+}
+
+.hero::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse at 50% 60%, rgba(201,146,10,0.12) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.hero-eyebrow {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--gold-light);
+  margin-bottom: 20px;
+  opacity: 0;
+  animation: fadeUp 0.8s 0.2s forwards;
+}
+
+.hero h1 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(3.5rem, 10vw, 7rem);
+  font-weight: 300;
+  color: var(--white);
+  line-height: 1.0;
+  letter-spacing: -1px;
+  opacity: 0;
+  animation: fadeUp 0.8s 0.4s forwards;
+}
+
+.hero h1 em {
+  font-style: italic;
+  color: var(--gold-light);
+}
+
+.hero-sub {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(1.1rem, 3vw, 1.6rem);
+  font-weight: 300;
+  color: rgba(255,255,255,0.7);
+  margin: 18px 0 36px;
+  letter-spacing: 0.5px;
+  opacity: 0;
+  animation: fadeUp 0.8s 0.6s forwards;
+}
+
+.hero-pills {
+  display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;
+  opacity: 0; animation: fadeUp 0.8s 0.8s forwards;
+  margin-bottom: 50px;
+}
+
+.pill {
+  background: rgba(255,255,255,0.1);
+  border: 1px solid rgba(201,146,10,0.4);
+  backdrop-filter: blur(8px);
+  border-radius: 50px;
+  padding: 8px 20px;
+  font-size: 0.78rem;
+  color: rgba(255,255,255,0.85);
+  letter-spacing: 0.5px;
+}
+
+.scroll-cue {
+  position: absolute;
+  bottom: 36px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex; flex-direction: column; align-items: center; gap: 8px;
+  color: rgba(255,255,255,0.4);
+  font-size: 0.65rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  animation: fadeIn 2s 1.5s forwards;
+  opacity: 0;
+}
+.scroll-cue::after {
+  content: '';
+  width: 1px; height: 50px;
+  background: linear-gradient(to bottom, rgba(201,146,10,0.6), transparent);
+  animation: scrollPulse 2s infinite;
+}
+
+/* ── MAIN ── */
+main {
+  background: var(--sand);
+  position: relative;
+}
+
+/* ── NAV TABS ── */
+.day-nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--dark);
+  border-bottom: 1px solid rgba(201,146,10,0.2);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.day-nav::-webkit-scrollbar { display: none; }
+
+.day-nav-inner {
+  display: flex;
+  min-width: max-content;
+  padding: 0 24px;
+}
+
+.day-nav-btn {
+  background: none;
+  border: none;
+  border-bottom: 3px solid transparent;
+  padding: 16px 18px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.4);
+  cursor: pointer;
+  transition: all 0.2s;
+  white-space: nowrap;
+}
+.day-nav-btn:hover { color: var(--gold-light); }
+.day-nav-btn.active {
+  color: var(--gold-light);
+  border-bottom-color: var(--gold);
+}
+
+/* ── SECTION HEADER ── */
+.section-head {
+  background: var(--dark);
+  padding: 60px 24px 50px;
+  text-align: center;
+}
+
+.section-label {
+  font-size: 0.65rem;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--gold);
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+
+.section-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  font-weight: 300;
+  color: var(--white);
+  line-height: 1.1;
+}
+
+/* ── DAYS ── */
+.days-container {
+  padding: 0;
+}
+
+.day-section {
+  display: none;
+}
+.day-section.active {
+  display: block;
+}
+
+/* ── DAY HEADER BANNER ── */
+.day-banner {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 20px;
+  padding: 36px 48px;
+  background: var(--dark);
+  border-bottom: 1px solid rgba(201,146,10,0.15);
+}
+
+.day-banner-left .day-num-label {
+  font-size: 0.65rem;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--gold);
+  font-weight: 600;
+}
+
+.day-banner-left h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(1.8rem, 4vw, 2.8rem);
+  font-weight: 300;
+  color: var(--white);
+  margin-top: 4px;
+  line-height: 1.1;
+}
+
+.day-banner-right {
+  text-align: right;
+}
+
+.day-date-pill {
+  display: inline-block;
+  background: rgba(201,146,10,0.12);
+  border: 1px solid rgba(201,146,10,0.3);
+  border-radius: 6px;
+  padding: 8px 16px;
+  font-size: 0.78rem;
+  color: var(--gold-light);
+  letter-spacing: 0.5px;
+}
+
+.day-hotel {
+  margin-top: 8px;
+  font-size: 0.72rem;
+  color: rgba(255,255,255,0.35);
+  letter-spacing: 0.5px;
+}
+
+/* ── ACTIVITIES GRID ── */
+.activities-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 1px;
+  background: #E0D8CD;
+}
+
+/* ── ACTIVITY CARD ── */
+.activity-card {
+  background: var(--white);
+  padding: 32px 36px;
+  position: relative;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.activity-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 30px rgba(0,0,0,0.1);
+  z-index: 2;
+}
+
+.card-time {
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--teal-mid);
+  margin-bottom: 10px;
+}
+
+.card-icon {
+  font-size: 1.6rem;
+  margin-bottom: 10px;
+  display: block;
+}
+
+.card-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.4rem;
+  font-weight: 600;
+  color: var(--dark);
+  line-height: 1.2;
+  margin-bottom: 8px;
+}
+
+.card-desc {
+  font-size: 0.82rem;
+  color: var(--muted);
+  line-height: 1.6;
+  margin-bottom: 18px;
+}
+
+.card-tags {
+  display: flex; flex-wrap: wrap; gap: 6px;
+  margin-bottom: 20px;
+}
+
+.tag {
+  font-size: 0.6rem;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  padding: 3px 10px;
+  border-radius: 50px;
+}
+.tag-book { background: #FFF3E0; color: #E65100; }
+.tag-free { background: #E8F5E9; color: #2E7D32; }
+.tag-new  { background: var(--teal-light); color: var(--teal); border: 1px solid rgba(13,92,99,0.2); }
+.tag-tip  { background: #FDF6E3; color: var(--gold); border: 1px solid rgba(201,146,10,0.2); }
+
+.card-links {
+  display: flex; gap: 8px; flex-wrap: wrap;
+}
+
+.btn-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: 6px;
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.3px;
+  text-decoration: none;
+  transition: all 0.2s;
+  border: 1px solid transparent;
+}
+
+.btn-map {
+  background: var(--teal);
+  color: white;
+}
+.btn-map:hover { background: var(--teal-mid); }
+
+.btn-book {
+  background: var(--gold-pale);
+  color: var(--gold);
+  border-color: rgba(201,146,10,0.3);
+}
+.btn-book:hover { background: #F0C84A22; border-color: var(--gold); }
+
+.btn-map svg, .btn-book svg { width: 12px; height: 12px; fill: currentColor; flex-shrink: 0; }
+
+/* Card accent line */
+.activity-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0;
+  width: 3px; height: 0;
+  background: var(--gold);
+  transition: height 0.3s;
+}
+.activity-card:hover::before { height: 100%; }
+
+/* Transfer card style */
+.activity-card.transfer {
+  background: #F7F3EC;
+}
+.activity-card.transfer .card-name { color: var(--teal); }
+
+/* ── QUICK VIEW TABLE ── */
+.overview-section {
+  background: var(--dark);
+  padding: 80px 24px;
+}
+
+.overview-table-wrap {
+  max-width: 1000px;
+  margin: 40px auto 0;
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+thead th {
+  background: rgba(201,146,10,0.1);
+  color: var(--gold-light);
+  font-size: 0.65rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  font-weight: 600;
+  padding: 14px 20px;
+  text-align: left;
+  border-bottom: 1px solid rgba(201,146,10,0.2);
+}
+
+tbody tr { border-bottom: 1px solid rgba(255,255,255,0.05); }
+tbody tr:hover td { background: rgba(255,255,255,0.03); }
+
+tbody td {
+  padding: 16px 20px;
+  font-size: 0.83rem;
+  color: rgba(255,255,255,0.75);
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+  vertical-align: top;
+  line-height: 1.5;
+}
+
+tbody td:first-child {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--gold-light);
+  white-space: nowrap;
+}
+
+.loc-badge {
+  display: inline-block;
+  font-size: 0.6rem;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  padding: 2px 8px;
+  border-radius: 4px;
+  margin-left: 8px;
+  vertical-align: middle;
+}
+.loc-dubai { background: rgba(26,138,148,0.2); color: var(--teal-mid); }
+.loc-ad { background: rgba(201,146,10,0.15); color: var(--gold); }
+
+/* ── FOOTER ── */
+footer {
+  background: #080E14;
+  text-align: center;
+  padding: 50px 24px;
+  color: rgba(255,255,255,0.2);
+  font-size: 0.75rem;
+  letter-spacing: 1px;
+}
+footer span { color: var(--gold); }
+
+/* ── ANIMATIONS ── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@keyframes scrollPulse {
+  0%, 100% { opacity: 0.4; }
+  50% { opacity: 1; }
+}
+
+@media (max-width: 600px) {
+  .day-banner { padding: 28px 24px; grid-template-columns: 1fr; }
+  .day-banner-right { text-align: left; }
+  .activity-card { padding: 24px; }
+  .activities-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- ═══ HERO ═══ -->
+<section class="hero">
+  <p class="hero-eyebrow">Family Adventure · March 15–23, 2026</p>
+  <h1>Dubai &amp; <em>Abu Dhabi</em></h1>
+  <p class="hero-sub">9 Days · 4 People · A Thousand Memories</p>
+  <div class="hero-pills">
+    <span class="pill">✈️ Arriving Mar 15 · Departing Mar 23</span>
+    <span class="pill">👨‍👩‍👧‍👦 Family of 4 · Ages 8 &amp; 11</span>
+    <span class="pill">🌡️ 28–32°C · Perfect weather</span>
+    <span class="pill">🏨 Hotel Indigo + Hilton Yas Island</span>
+  </div>
+  <div class="scroll-cue">Scroll</div>
+</section>
+
+<!-- ═══ NAV + DAYS ═══ -->
+<main>
+  <nav class="day-nav" aria-label="Day navigation">
+    <div class="day-nav-inner">
+      <button class="day-nav-btn active" onclick="showDay(1, this)">Day 1</button>
+      <button class="day-nav-btn" onclick="showDay(2, this)">Day 2</button>
+      <button class="day-nav-btn" onclick="showDay(3, this)">Day 3</button>
+      <button class="day-nav-btn" onclick="showDay(4, this)">Day 4</button>
+      <button class="day-nav-btn" onclick="showDay(5, this)">Day 5</button>
+      <button class="day-nav-btn" onclick="showDay(6, this)">Day 6</button>
+      <button class="day-nav-btn" onclick="showDay(7, this)">Day 7</button>
+      <button class="day-nav-btn" onclick="showDay(8, this)">Day 8</button>
+      <button class="day-nav-btn" onclick="showDay(9, this)">Day 9</button>
+      <button class="day-nav-btn" onclick="showDay('all', this)">All Days</button>
+    </div>
+  </nav>
+
+  <div class="days-container">
+
+    <!-- ───── DAY 1 ───── -->
+    <div class="day-section active" id="day-1">
+      <div class="day-banner">
+        <div class="day-banner-left">
+          <div class="day-num-label">Day 1 · Dubai</div>
+          <h2>🛬 Arrival</h2>
+        </div>
+        <div class="day-banner-right">
+          <div class="day-date-pill">Saturday · March 15</div>
+          <div class="day-hotel">🏨 Hotel Indigo Dubai Downtown</div>
+        </div>
+      </div>
+      <div class="activities-grid">
+        <div class="activity-card">
+          <div class="card-time">~9:00 PM</div>
+          <span class="card-icon">🏨</span>
+          <div class="card-name">Hotel Indigo Dubai Downtown</div>
+          <div class="card-desc">⭐ 4.8 · Business Bay, Marasi Drive. Boutique luxury hotel with rooftop pool and free daily shuttle to Dubai Mall. Book a family suite or two connecting rooms.</div>
+          <div class="card-tags">
+            <span class="tag tag-book">Pre-book</span>
+            <span class="tag tag-tip">Free Mall Shuttle</span>
+          </div>
+          <div class="card-links">
+            <a class="btn-link btn-map" href="https://www.google.com/maps/place/?q=place_id:ChIJrWlaLtJpXz4RhnyT5ooLr1k" target="_blank">
+              <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+              Google Maps
+            </a>
+            <a class="btn-link btn-book" href="https://www.ihg.com/hotelindigo/hotels/gb/en/dubai/dxbbp/hoteldetail" target="_blank">
+              <svg viewBox="0 0 24 24"><path d="M19 19H5V8h14m-3-7v2H8V1H6v2H5c-1.11 0-2 .89-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.11-.89-2-2-2h-1V1m-1 11h-5v5h5v-5z"/></svg>
+              Book Hotel
+            </a>
+          </div>
+        </div>
+        <div class="activity-card transfer">
+          <div class="card-time">Tonight</div>
+          <span class="card-icon">💡</span>
+          <div class="card-name">Arrival Tips</div>
+          <div class="card-desc">Allow 45–60 mins for immigration + baggage + taxi from DXB. Light dinner at the hotel. Set alarm early — Day 2 starts at 8:30 AM at the Burj Khalifa!</div>
+          <div class="card-tags"><span class="tag tag-tip">Good to Know</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ───── DAY 2 ───── -->
+    <div class="day-section" id="day-2">
+      <div class="day-banner">
+        <div class="day-banner-left">
+          <div class="day-num-label">Day 2 · Dubai</div>
+          <h2>🏙️ Sky High + Under the Sea</h2>
+        </div>
+        <div class="day-banner-right">
+          <div class="day-date-pill">Sunday · March 16</div>
+          <div class="day-hotel">🏨 Hotel Indigo Dubai Downtown</div>
+        </div>
+      </div>
+      <div class="activities-grid">
+        <div class="activity-card">
+          <div class="card-time">8:30 AM – 10:00 AM</div>
+          <span class="card-icon">🏗️</span>
+          <div class="card-name">At The Top — Burj Khalifa</div>
+          <div class="card-desc">World's tallest building at 452m. Level 124/125 observation deck with glass floor. Book the earliest morning slot for fewer crowds and cooler temperatures. Pre-booking saves 30%.</div>
+          <div class="card-tags">
+            <span class="tag tag-book">Pre-book Essential</span>
+          </div>
+          <div class="card-links">
+            <a class="btn-link btn-map" href="https://www.google.com/maps/place/?q=place_id:ChIJE1LWwt9DXz4RAa3pNktz2EA" target="_blank">
+              <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+              Google Maps
+            </a>
+            <a class="btn-link btn-book" href="https://tickets.atthetop.ae" target="_blank">
+              <svg viewBox="0 0 24 24"><path d="M19 19H5V8h14m-3-7v2H8V1H6v2H5c-1.11 0-2 .89-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.11-.89-2-2-2h-1V1m-1 11h-5v5h5v-5z"/></svg>
+              Book Tickets
+            </a>
+          </div>
+        </div>
+        <div class="activity-card">
+          <div class="card-time">12:00 PM – 2:30 PM</div>
+          <span class="card-icon">🦈</span>
+          <div class="card-name">Dubai Aquarium &amp; Underwater Zoo</div>
+          <div class="card-desc">Inside Dubai Mall — 5-min walk from Burj Khalifa. 48m underwater tunnel with 33,000+ marine animals. Gold Ticket includes glass-bottom boat ride. Stay for the fountain show at 6 PM!</div>
+          <div class="card-tags">
+            <span class="tag tag-tip">Gold Ticket Recommended</span>
+          </div>
+          <div class="card-links">
+            <a class="btn-link btn-map" href="https://www.google.com/maps/place/?q=place_id:ChIJRcbZaklDXz4RKd2od-FVCyM" target="_blank">
+              <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+              Google Maps
+            </a>
+            <a class="btn-link btn-book" href="https://www.thedubaiaquarium.com" target="_blank">
+              <svg viewBox="0 0 24 24"><path d="M19 19H5V8h14m-3-7v2H8V1H6v2H5c-1.11 0-2 .89-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.11-.89-2-2-2h-1V1m-1 11h-5v5h5v-5z"/></svg>
+              Book Tickets
+            </a>
+          </div>
+        </div>
+        <div class="activity-card">
+          <div class="card-time">6:00 PM</div>
+          <span class="card-icon">⛲</span>
+          <div class="card-name">Dubai Fountain Show</div>
+          <div class="card-desc">The world's largest choreographed fountain show — FREE and spectacular. Shows every 30 mins from 6 PM. The dusk show is the most magical. Watch from the boardwalk or a restaurant with fountain views.</div>
+          <div class="card-tags">
+            <span class="tag tag-free">Free</span>
+          </div>
+          <div class="card-links">
+            <a class="btn-link btn-map" href="https://www.google.com/maps/search/Dubai+Fountain/@25.1959,55.2744,17z" target="_blank">
+              <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+              Google Maps
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ───── DAY 3 ───── -->
+    <div class="day-section" id="day-3">
+      <div class="day-banner">
+        <div class="day-banner-left">
+          <div class="day-num-label">Day 3 · Dubai</div>
+          <h2>🏺 Old Dubai + Flowers + Global Village</h2>
+        </div>
+        <div class="day-banner-right">
+          <div class="day-date-pill">Monday · March 17</div>
+          <div class="day-hotel">🏨 Hotel Indigo Dubai Downtown</div>
+        </div>
+      </div>
+      <div class="activities-grid">
+        <div class="activity-card">
+          <div class="card-time">9:30 AM – 11:30 AM</div>
+          <span class="card-icon">💛</span>
+          <div class="card-name">Gold Souk + Spice Souk + Abra Ride</div>
+          <div class="card-desc">World's largest gold market with 380+ shops. Walk through the aromatic Spice Souk nearby. Take the traditional Abra wooden boat across Dubai Creek for just AED 1 — cheapest and most memorable ride in Dubai!</div>
+          <div class="card-tags">
+            <span class="tag tag-free">Free Entry</span>
+            <span class="tag tag-tip">Go Early — Best Atmosphere</span>
+          </div>
+          <div class="card-links">
+            <a class="btn-link btn-map" href="https://www.google.com/maps/place/?q=place_id:ChIJzWDbjkNDXz4RbTVr4eR-BLw" target="_blank">
+              <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+              Google Maps
+            </a>
+          </div>
+        </div>
+        <div class="activity-card">
+          <div class="card-time">12:30 PM – 3:00 PM</div>
+          <span class="card-icon">🌸</span>
+          <div class="card-name">Dubai Miracle Garden</div>
+          <div class="card-desc">150 million flowers in peak March bloom — closes in April so this is your last chance this season! Elaborate sculptures including a full-size Emirates A380, Burj Khalifa replica, and Disney characters.</div>
+          <div class="card-tags">
+            <span class="tag tag-new">New Addition</span>
+            <span class="tag tag-tip">Last Chance — Closes April</span>
+          </div>
+          <div class="card-links">
+            <a class="btn-link btn-map" href="https://www.google.com/maps/place/?q=place_id:ChIJX1IwkDRsXz4RmwA1KiMqKG0" target="_blank">
+              <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+              Google Maps
+            </a>
+            <a class="btn-link btn-book" href="https://www.dubaimiraclegarden.com" target="_blank">
+              <svg viewBox="0 0 24 24"><path d="M19 19H5V8h14m-3-7v2H8V1H6v2H5c-1.11 0-2 .89-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.11-.89-2-2-2h-1V1m-1 11h-5v5h5v-5z"/></svg>
+              Book Tickets
+            </a>
+          </div>
+        </div>
+        <div class="activity-card">
+          <div class="card-time">6:00 PM – 10:00 PM</div>
+          <span class="card-icon">🌍</span>
+          <div class="card-name">Global Village</div>
+          <div class="card-desc">90+ country pavilions with world street food, cultural shows, and carnival rides. South Asian pavilions are especially vibrant. AED 25 entry. Monday evening is the perfect time — less crowded than weekends.</div>
+          <div class="card-tags">
+            <span class="tag tag-tip">Opens 5 PM</span>
+          </div>
+          <div class="card-links">
+            <a class="btn-link btn-map" href="https://www.google.com/maps/place/?q=place_id:ChIJFf7go49vXz4RJ6Q_Tvue2Uc" target="_blank">
+              <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+              Google Maps
+            </a>
+            <a class="btn-link btn-book" href="https://www.globalvillage.ae" target="_blank">
+              <svg viewBox="0 0 24 24"><path d="M19 19H5V8h14m-3-7v2H8V1H6v2H5c-1.11 0-2 .89-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.11-.89-2-2-2h-1V1m-1 11h-5v5h5v-5z"/></svg>
+              Website
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ───── DAY 4 ───── -->
+    <div class="day-section" id="day-4">
+      <div class="day-banner">
+        <div class="day-banner-left">
+          <div class="day-num-label">Day 4 · Dubai</div>
+          <h2>🤖 Museum of the Future + Desert Safari</h2>
+        </div>
+        <div class="day-banner-right">
+          <div class="day-date-pill">Tuesday · March 18</div>
+          <div class="day-hotel">🏨 Hotel Indigo Dubai Downtown</div>
+        </div>
+      </div>
+      <div class="activities-grid">
+        <div class="activity-card">
+          <div class="card-time">9:30 AM – 12:00 PM</div>
+          <span class="card-icon">🏛️</span>
+          <div class="card-name">Museum of the Future</div>
+          <div class="card-desc">One of the most visually stunning buildings on Earth, covered in Arabic calligraphy. 7 floors of immersive AI, space, and future city experiences. The OSS Hope space station floor is extraordinary. Pre-booking essential — sells out fast!</div>
+          <div class="card-tags">
+            <span class="tag tag-book">Pre-book Essential</span>
+            <span class="tag tag-tip">Start at Top Floor</span>
+          </div>
+          <div class="card-links">
+            <a class="btn-link btn-map" href="https://www.google.com/maps/place/?q=place_id:ChIJqU_DoUtDXz4RxC8gnP8G_Ss" target="_blank">
+              <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+              Google Maps
+            </a>
+            <a class="btn-link btn-book" href="https://museumofthefuture.ae" target="_blank">
+              <svg viewBox="0 0 24 24"><path d="M19 19H5V8h14m-3-7v2H8V1H6v2H5c-1.11 0-2 .89-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.11-.89-2-2-2h-1V1m-1 11h-5v5h5v-5z"/></svg>
+              Book Tickets
+            </a>
+          </div>
+        </div>
+        <div class="activity-card">
+          <div class="card-time">3:00 PM – 10:30 PM</div>
+          <span class="card-icon">🐪</span>
+          <div class="card-name">Desert Safari</div>
+          <div class="card-desc">⭐ 4.9 · Hotel pickup at 3 PM. Dune bashing in 4x4, camel ride, sandboarding, falconry display, henna, and BBQ dinner under the stars with live cultural shows. Book private/premium safari for best family experience.</div>
+          <div class="card-tags">
+            <span class="tag tag-book">Pre-book Essential</span>
+            <span class="tag tag-tip">Avoid Heavy Meal Before</span>
+          </div>
+          <div class="card-links">
+            <a class="btn-link btn-map" href="https://www.google.com/maps/place/?q=place_id:ChIJ28cF9rVcXz4Rl6SpmCM89-U" target="_blank">
+              <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+              Google Maps
+            </a>
+            <a class="btn-link btn-book" href="https://www.desertsafarisdubai.com" target="_blank">
+              <svg viewBox="0 0 24 24"><path d="M19 19H5V8h14m-3-7v2H8V1H6v2H5c-1.11 0-2 .89-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.11-.89-2-2-2h-1V1m-1 11h-5v5h5v-5z"/></svg>
+              Book Safari
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ───── DAY 5 ───── -->
+    <div class="day-section" id="day-5">
+      <div class="day-banner">
+        <div class="day-banner-left">
+          <div class="day-num-label">Day 5 · Dubai</div>
+          <h2>🏖️ Kite Beach + Burj Al Arab + Marina Night</h2>
+        </div>
+        <div class="day-banner-right">
+          <div class="day-date-pill">Wednesday · March 19</div>
+          <div class="day-hotel">🏨 Hotel Indigo Dubai Downtown</div>
+        </div>
+      </div>
+      <div class="activities-grid">
+        <div class="activity-card">
+          <div class="card-time">9:30 AM – 1:00 PM</div>
+          <span class="card-icon">🌊</span>
+          <div class="card-name">Kite Beach</div>
+          <div class="card-desc">Dubai's most beloved family beach with crystal clear Gulf water and iconic Burj Al Arab views. SALT burgers food truck on the beach is legendary. Sunbeds and umbrellas available. Lifeguards on duty. UV index is high — sunscreen essential!</div>
+          <div class="card-tags">
+            <span class="tag tag-free">Free Entry</span>
+          </div>
+          <div class="card-links">
+            <a class="btn-link btn-map" href="https://www.google.com/maps/place/?q=place_id:ChIJu0nLx_9BXz4RC0A74hRtff0" target="_blank">
+              <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+              Google Maps
+            </a>
+          </div>
+        </div>
+        <div class="activity-card">
+          <div class="card-time">2:30 PM – 4:30 PM</div>
+          <span class="card-icon">☕</span>
+          <div class="card-name">Burj Al Arab — Afternoon Tea</div>
+          <div class="card-desc">You've stared at it from the beach all morning — now walk inside! Afternoon tea at Sahn Eddar café on the 1st floor lobby. Gold cappuccino is iconic. Smart casual dress code — bring a change of clothes from the beach. Book well in advance.</div>
+          <div class="card-tags">
+            <span class="tag tag-book">Book in Advance</span>
+            <span class="tag tag-tip">Smart Casual Dress Code</span>
+          </div>
+          <div class="card-links">
+            <a class="btn-link btn-map" href="https://www.google.com/maps/place/?q=place_id:ChIJG5qseldqXz4RWIS9DPF2E8U" target="_blank">
+              <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+              Google Maps
+            </a>
+            <a class="btn-link btn-book" href="https://www.jumeirah.com/en/hotels-resorts/dubai/burj-al-arab/restaurant-and-bars/sahn-eddar/" target="_blank">
+              <svg viewBox="0 0 24 24"><path d="M19 19H5V8h14m-3-7v2H8V1H6v2H5c-1.11 0-2 .89-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.11-.89-2-2-2h-1V1m-1 11h-5v5h5v-5z"/></svg>
+              Reserve Table
+            </a>
+          </div>
+        </div>
+        <div class="activity-card">
+          <div class="card-time">5:30 PM – 7:00 PM</div>
+          <span class="card-icon">⛵</span>
+          <div class="card-name">Marina Yacht Cruise</div>
+          <div class="card-desc">Sunset cruise through Dubai Marina on a private or shared yacht. Stunning views of the Marina towers and JBR waterfront. ~AED 150–300/person for a 1.5 hour cruise.</div>
+          <div class="card-tags">
+            <span class="tag tag-book">Book in Advance</span>
+            <span class="tag tag-tip">Sunset Slot Best</span>
+          </div>
+          <div class="card-links">
+            <a class="btn-link btn-map" href="https://www.google.com/maps/place/?q=place_id:ChIJtReNvVQTXz4RY0nW1kWXfEA" target="_blank">
+              <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+              Google Maps
+            </a>
+          </div>
+        </div>
+        <div class="activity-card">
+          <div class="card-time">7:30 PM – 9:00 PM</div>
+          <span class="card-icon">🎡</span>
+          <div class="card-name">Ain Dubai — Observation Wheel</div>
+          <div class="card-desc">World's tallest observation wheel at 250m. 5 minutes from Dubai Marina. At this time you'll get the city lights fully lit — spectacular views of JBR, Palm Jumeirah, and the Dubai Marina skyline. 38-minute rotation. ~AED 130/adult.</div>
+          <div class="card-tags">
+            <span class="tag tag-new">New Addition</span>
+            <span class="tag tag-tip">Night Views Best</span>
+          </div>
+          <div class="card-links">
+            <a class="btn-link btn-map" href="https://www.google.com/maps/place/?q=place_id:ChIJzwEAQE9DXz4RiInTlTzw97E" target="_blank">
+              <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+              Google Maps
+            </a>
+            <a class="btn-link btn-book" href="https://aindubaionline.com" target="_blank">
+              <svg viewBox="0 0 24 24"><path d="M19 19H5V8h14m-3-7v2H8V1H6v2H5c-1.11 0-2 .89-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.11-.89-2-2-2h-1V1m-1 11h-5v5h5v-5z"/></svg>
+              Book Tickets
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ───── DAY 6 ───── -->
+    <div class="day-section" id="day-6">
+      <div class="day-banner">
+        <div class="day-banner-left">
+          <div class="day-num-label">Day 6 · Dubai → Abu Dhabi</div>
+          <h2>🚗 Drive + Qasr Al Watan + Emirates Palace</h2>
+        </div>
+        <div class="day-banner-right">
+          <div class="day-date-pill">Thursday · March 20</div>
+          <div class="day-hotel">🏨 Hilton Abu Dhabi Yas Island</div>
+        </div>
+      </div>
+      <div class="activities-grid">
+        <div class="activity-card transfer">
+          <div class="card-time">9:00 AM</div>
+          <span class="card-icon">🚗</span>
+          <div class="card-name">Checkout &amp; Drive to Abu Dhabi</div>
+          <div class="card-desc">Check out of Hotel Indigo and drive ~1.5 hrs via E11 Sheikh Zayed Road to Abu Dhabi. Check in to Hilton Yas Island from 11:30 AM. Grab lunch and freshen up before afternoon activities.</div>
+          <div class="card-tags"><span class="tag tag-tip">~1.5 hr Drive via E11</span></div>
+          <div class="card-links">
+            <a class="btn-link btn-map" href="https://www.google.com/maps/place/?q=place_id:ChIJ7za_SY1FXj4R1gEhQkwqFQU" target="_blank">
+              <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+              Hilton Yas on Maps
+            </a>
+          </div>
+        </div>
+        <div class="activity-card">
+          <div class="card-time">2:00 PM – 5:00 PM</div>
+          <span class="card-icon">🏛️</span>
+          <div class="card-name">Qasr Al Watan — Presidential Palace</div>
+          <div class="card-desc">⭐ 4.8 · The UAE's presidential palace open to visitors. Extraordinary architecture with golden domes and ceilings, a grand library, and diplomatic gift collections. One of the most impressive buildings in the Gulf. ~AED 35/adult.</div>
+          <div class="card-tags">
+            <span class="tag tag-new">New Addition</span>
+            <span class="tag tag-tip">Buy Tickets in Advance</span>
+          </div>
+          <div class="card-links">
+            <a class="btn-link btn-map" href="https://www.google.com/maps/place/?q=place_id:ChIJVxtybJdlXj4RGu2ltWfYoXU" target="_blank">
+              <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+              Google Maps
+            </a>
+            <a class="btn-link btn-book" href="https://www.qasralwatan.ae" target="_blank">
+              <svg viewBox="0 0 24 24"><path d="M19 19H5V8h14m-3-7v2H8V1H6v2H5c-1.11 0-2 .89-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.11-.89-2-2-2h-1V1m-1 11h-5v5h5v-5z"/></svg>
+              Book Tickets
+            </a>
+          </div>
+        </div>
+        <div class="activity-card">
+          <div class="card-time">6:00 PM – 7:30 PM</div>
+          <span class="card-icon">🏰</span>
+          <div class="card-name">Emirates Palace Mandarin Oriental</div>
+          <div class="card-desc">⭐ 4.8 · Walk the grounds of one of the most opulent hotels on earth. Gold domes, immaculate gardens, and a private beach. Just 5 mins from Qasr Al Watan — visit both on the same West Corniche strip. No stay required to walk in and explore.</div>
+          <div class="card-tags">
+            <span class="tag tag-new">New Addition</span>
+            <span class="tag tag-free">Free to Visit</span>
+          </div>
+          <div class="card-links">
+            <a class="btn-link btn-map" href="https://www.google.com/maps/place/?q=place_id:ChIJISyq-JZlXj4RyEG911v2TmM" target="_blank">
+              <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+              Google Maps
+            </a>
+          </div>
+        </div>
+        <div class="activity-card">
+          <div class="card-time">8:00 PM – 10:30 PM</div>
+          <span class="card-icon">🍛</span>
+          <div class="card-name">Martabaan by Hemant Oberoi</div>
+          <div class="card-desc">⭐ 4.4 · Michelin-starred Indian fine dining restaurant inside Emirates Palace. Stunning sea views, tasting menu showcasing refined Indian cuisine with a modern twist. One of the best dining experiences in Abu Dhabi. Book well in advance.</div>
+          <div class="card-tags">
+            <span class="tag tag-new">New Addition</span>
+            <span class="tag tag-book">Reserve in Advance</span>
+          </div>
+          <div class="card-links">
+            <a class="btn-link btn-map" href="https://www.google.com/maps/place/?q=place_id:ChIJk6eRuRRlXj4RuBnFrqL8o9s" target="_blank">
+              <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+              Google Maps
+            </a>
+            <a class="btn-link btn-book" href="https://www.mandarinoriental.com/abu-dhabi/emirates-palace/fine-dining/martabaan" target="_blank">
+              <svg viewBox="0 0 24 24"><path d="M19 19H5V8h14m-3-7v2H8V1H6v2H5c-1.11 0-2 .89-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.11-.89-2-2-2h-1V1m-1 11h-5v5h5v-5z"/></svg>
+              Reserve Table
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ───── DAY 7 ───── -->
+    <div class="day-section" id="day-7">
+      <div class="day-banner">
+        <div class="day-banner-left">
+          <div class="day-num-label">Day 7 · Abu Dhabi</div>
+          <h2>🏎️ Ferrari World + Sheikh Zayed Mosque</h2>
+        </div>
+        <div class="day-banner-right">
+          <div class="day-date-pill">Friday · March 21</div>
+          <div class="day-hotel">🏨 Hilton Abu Dhabi Yas Island</div>
+        </div>
+      </div>
+      <div class="activities-grid">
+        <div class="activity-card">
+          <div class="card-time">10:00 AM – 3:00 PM</div>
+          <span class="card-icon">🏎️</span>
+          <div class="card-name">Ferrari World Yas Island</div>
+          <div class="card-desc">⭐ Walking distance from Hilton! Fully indoor &amp; air-conditioned. Formula Rossa — world's fastest roller coaster at 240 km/h. Junior GT circuit for kids. Book Fast Track passes in advance. Minimum height for Formula Rossa: 130cm.</div>
+          <div class="card-tags">
+            <span class="tag tag-book">Pre-book + Fast Track</span>
+            <span class="tag tag-tip">Head to Formula Rossa First</span>
+          </div>
+          <div class="card-links">
+            <a class="btn-link btn-map" href="https://www.google.com/maps/place/?q=place_id:ChIJBUo5LX5FXj4RqXDEdkjfdmA" target="_blank">
+              <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+              Google Maps
+            </a>
+            <a class="btn-link btn-book" href="https://ferrariworldabudhabi.com" target="_blank">
+              <svg viewBox="0 0 24 24"><path d="M19 19H5V8h14m-3-7v2H8V1H6v2H5c-1.11 0-2 .89-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.11-.89-2-2-2h-1V1m-1 11h-5v5h5v-5z"/></svg>
+              Book Tickets
+            </a>
+          </div>
+        </div>
+        <div class="activity-card transfer">
+          <div class="card-time">3:00 PM – 9:00 PM</div>
+          <span class="card-icon">🛏️</span>
+          <div class="card-name">Rest, Dinner &amp; Freshen Up</div>
+          <div class="card-desc">Return to Hilton for a rest — the mosque visit is late at night. Enjoy dinner at Yas Bay waterfront, which has excellent restaurants along the marina. Leave hotel at 9:00 PM for the mosque.</div>
+          <div class="card-tags"><span class="tag tag-tip">Late Night Ahead</span></div>
+        </div>
+        <div class="activity-card">
+          <div class="card-time">9:30 PM – 11:30 PM</div>
+          <span class="card-icon">🕌</span>
+          <div class="card-name">Sheikh Zayed Grand Mosque</div>
+          <div class="card-desc">One of the most breathtakingly beautiful buildings on Earth. 82 white marble domes and the world's largest carpet (5,627 sq meters). The evening session is magical — white marble glows under floodlights with far fewer crowds. Friday opens at 9:30 PM only.</div>
+          <div class="card-tags">
+            <span class="tag tag-free">Free Entry</span>
+            <span class="tag tag-tip">Modest Dress + Bring Socks</span>
+          </div>
+          <div class="card-links">
+            <a class="btn-link btn-map" href="https://www.google.com/maps/place/?q=place_id:ChIJSf7a6HNCXj4Rx6_i78u7jyQ" target="_blank">
+              <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+              Google Maps
+            </a>
+            <a class="btn-link btn-book" href="https://www.szgmc.gov.ae" target="_blank">
+              <svg viewBox="0 0 24 24"><path d="M19 19H5V8h14m-3-7v2H8V1H6v2H5c-1.11 0-2 .89-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.11-.89-2-2-2h-1V1m-1 11h-5v5h5v-5z"/></svg>
+              Official Site
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ───── DAY 8 ───── -->
+    <div class="day-section" id="day-8">
+      <div class="day-banner">
+        <div class="day-banner-left">
+          <div class="day-num-label">Day 8 · Abu Dhabi</div>
+          <h2>🌿 Mangroves + 🛕 BAPS Mandir</h2>
+        </div>
+        <div class="day-banner-right">
+          <div class="day-date-pill">Saturday · March 22</div>
+          <div class="day-hotel">🏨 Hilton Abu Dhabi Yas Island</div>
+        </div>
+      </div>
+      <div class="activities-grid">
+        <div class="activity-card">
+          <div class="card-time">7:00 AM – 10:00 AM</div>
+          <span class="card-icon">🌿</span>
+          <div class="card-name">Mangrove Kayak — Jubail Mangrove Park</div>
+          <div class="card-desc">⭐ 4.8 · Early morning guided kayak through stunning mangrove forests. The sunrise light is extraordinary. Professional guides lead the way through the otherworldly ecosystem. ~30 mins drive from Hilton Yas. Book the early morning slot for best experience.</div>
+          <div class="card-tags">
+            <span class="tag tag-new">New Addition</span>
+            <span class="tag tag-book">Pre-book</span>
+            <span class="tag tag-tip">Sunrise is Magical</span>
+          </div>
+          <div class="card-links">
+            <a class="btn-link btn-map" href="https://www.google.com/maps/place/?q=place_id:ChIJeT0jXVldXj4RufaR2H2h8Tg" target="_blank">
+              <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+              Google Maps
+            </a>
+            <a class="btn-link btn-book" href="https://www.jubailmangrovepark.ae" target="_blank">
+              <svg viewBox="0 0 24 24"><path d="M19 19H5V8h14m-3-7v2H8V1H6v2H5c-1.11 0-2 .89-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.11-.89-2-2-2h-1V1m-1 11h-5v5h5v-5z"/></svg>
+              Book Kayak
+            </a>
+          </div>
+        </div>
+        <div class="activity-card">
+          <div class="card-time">11:30 AM – 2:00 PM</div>
+          <span class="card-icon">🛕</span>
+          <div class="card-name">BAPS Hindu Mandir Abu Dhabi</div>
+          <div class="card-desc">The first traditional Hindu stone temple in the Middle East, opened February 2024. Built by 2,000 artisans from India using Turkish limestone and Italian marble. Hand-carved intricate details are extraordinary. Pre-registration at mandir.ae is MANDATORY before visiting.</div>
+          <div class="card-tags">
+            <span class="tag tag-free">Free Entry</span>
+            <span class="tag tag-book">Register at mandir.ae</span>
+            <span class="tag tag-tip">No Photography Inside</span>
+          </div>
+          <div class="card-links">
+            <a class="btn-link btn-map" href="https://www.google.com/maps/place/?q=place_id:ChIJ0VxvRjxTXj4Rm3GPgSFa7kU" target="_blank">
+              <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+              Google Maps
+            </a>
+            <a class="btn-link btn-book" href="https://mandir.ae" target="_blank">
+              <svg viewBox="0 0 24 24"><path d="M19 19H5V8h14m-3-7v2H8V1H6v2H5c-1.11 0-2 .89-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.11-.89-2-2-2h-1V1m-1 11h-5v5h5v-5z"/></svg>
+              Pre-register
+            </a>
+          </div>
+        </div>
+        <div class="activity-card transfer">
+          <div class="card-time">Evening</div>
+          <span class="card-icon">🌙</span>
+          <div class="card-name">Final Night — Yas Bay Dinner</div>
+          <div class="card-desc">Last evening in Abu Dhabi. Enjoy dinner along the beautiful Yas Bay waterfront promenade. Pack bags tonight — early 6:30 AM departure tomorrow for Dubai Airport.</div>
+          <div class="card-tags"><span class="tag tag-tip">Pack Bags Tonight!</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ───── DAY 9 ───── -->
+    <div class="day-section" id="day-9">
+      <div class="day-banner">
+        <div class="day-banner-left">
+          <div class="day-num-label">Day 9 · Departure</div>
+          <h2>✈️ Abu Dhabi → Dubai Airport</h2>
+        </div>
+        <div class="day-banner-right">
+          <div class="day-date-pill">Sunday · March 23</div>
+          <div class="day-hotel">✈️ Homeward Bound</div>
+        </div>
+      </div>
+      <div class="activities-grid">
+        <div class="activity-card transfer">
+          <div class="card-time">6:30 AM</div>
+          <span class="card-icon">🏨</span>
+          <div class="card-name">Checkout — Hilton Abu Dhabi Yas Island</div>
+          <div class="card-desc">Request early checkout paperwork the evening before. Load up the car and head directly to Dubai International Airport. Request early checkout paperwork the night before to avoid morning delays.</div>
+          <div class="card-tags"><span class="tag tag-tip">Request Early Checkout Night Before</span></div>
+        </div>
+        <div class="activity-card transfer">
+          <div class="card-time">6:30 AM – 8:00 AM</div>
+          <span class="card-icon">🚗</span>
+          <div class="card-name">Drive Directly to DXB</div>
+          <div class="card-desc">~130 km via E11 Sheikh Zayed Road. Approximately 1.5 hours. Arrive Dubai International Airport by 8:00 AM — plenty of time for your 9:45 AM departure. Dubai Duty Free is world-class — leave 30 mins for last-minute shopping!</div>
+          <div class="card-tags"><span class="tag tag-tip">Arrive DXB by 8:00 AM</span></div>
+          <div class="card-links">
+            <a class="btn-link btn-map" href="https://www.google.com/maps/place/Dubai+International+Airport/@25.2532,55.3657,13z" target="_blank">
+              <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+              DXB on Maps
+            </a>
+          </div>
+        </div>
+        <div class="activity-card">
+          <div class="card-time">9:45 AM</div>
+          <span class="card-icon">✈️</span>
+          <div class="card-name">Flight Departure</div>
+          <div class="card-desc">Safe travels! You've had an extraordinary 9 days in Dubai and Abu Dhabi. From the world's tallest building to the first Hindu temple in the Middle East — what a trip for the family!</div>
+          <div class="card-tags"><span class="tag tag-tip">Bon Voyage! 🌟</span></div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- end days-container -->
+
+  <!-- ═══ QUICK OVERVIEW TABLE ═══ -->
+  <section class="overview-section" id="all-overview" style="display:none;">
+    <div class="section-head" style="padding-bottom:0; background:transparent;">
+      <p class="section-label">Full Trip</p>
+      <h2 class="section-title" style="color:white;">Day-by-Day Overview</h2>
+    </div>
+    <div class="overview-table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Day</th>
+            <th>Date</th>
+            <th>Morning</th>
+            <th>Afternoon</th>
+            <th>Evening</th>
+            <th>Stay</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>1 <span class="loc-badge loc-dubai">Dubai</span></td><td>Sat · Mar 15</td><td>—</td><td>—</td><td>Arrive · Check in Hotel Indigo</td><td>Hotel Indigo Dubai</td></tr>
+          <tr><td>2 <span class="loc-badge loc-dubai">Dubai</span></td><td>Sun · Mar 16</td><td>Burj Khalifa At The Top 📌</td><td>Dubai Aquarium & Underwater Zoo</td><td>Dubai Fountain show (Free)</td><td>Hotel Indigo Dubai</td></tr>
+          <tr><td>3 <span class="loc-badge loc-dubai">Dubai</span></td><td>Mon · Mar 17</td><td>Gold Souk + Spice Souk + Abra (Free)</td><td>🆕 Miracle Garden</td><td>Global Village</td><td>Hotel Indigo Dubai</td></tr>
+          <tr><td>4 <span class="loc-badge loc-dubai">Dubai</span></td><td>Tue · Mar 18</td><td>Museum of the Future 📌</td><td>Desert Safari pickup 📌</td><td>BBQ dinner under stars</td><td>Hotel Indigo Dubai</td></tr>
+          <tr><td>5 <span class="loc-badge loc-dubai">Dubai</span></td><td>Wed · Mar 19</td><td>Kite Beach (Free)</td><td>Burj Al Arab Tea 📌</td><td>Marina Yacht Cruise · 🆕 Ain Dubai</td><td>Hotel Indigo Dubai</td></tr>
+          <tr><td>6 <span class="loc-badge loc-ad">Abu Dhabi</span></td><td>Thu · Mar 20</td><td>Checkout · Drive to Abu Dhabi</td><td>🆕 Qasr Al Watan 📌</td><td>🆕 Emirates Palace · 🆕 Martabaan 📌</td><td>Hilton Yas Island</td></tr>
+          <tr><td>7 <span class="loc-badge loc-ad">Abu Dhabi</span></td><td>Fri · Mar 21</td><td>Ferrari World 📌</td><td>Rest · Dinner</td><td>Sheikh Zayed Mosque (Free)</td><td>Hilton Yas Island</td></tr>
+          <tr><td>8 <span class="loc-badge loc-ad">Abu Dhabi</span></td><td>Sat · Mar 22</td><td>🆕 Mangrove Kayak 📌</td><td>BAPS Hindu Mandir (Free) 📌</td><td>Yas Bay dinner · Last night</td><td>Hilton Yas Island</td></tr>
+          <tr><td>9</td><td>Sun · Mar 23</td><td>6:30 AM Checkout · Drive to DXB</td><td>✈️ 9:45 AM Flight departs</td><td>—</td><td>—</td></tr>
+        </tbody>
+      </table>
+      <p style="color:rgba(255,255,255,0.3); font-size:0.72rem; margin-top:16px; text-align:center;">📌 Pre-book required &nbsp;·&nbsp; 🆕 Newly added &nbsp;·&nbsp; Free = No entry cost</p>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <p>Dubai &amp; Abu Dhabi · <span>March 15–23, 2026</span> · Family of 4</p>
+  <p style="margin-top:8px;">Have an incredible trip! 🌟</p>
+</footer>
+
+<script>
+function showDay(day, btn) {
+  // Update buttons
+  document.querySelectorAll('.day-nav-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+
+  // Hide all day sections
+  document.querySelectorAll('.day-section').forEach(s => s.style.display = 'none');
+  document.getElementById('all-overview').style.display = 'none';
+
+  if (day === 'all') {
+    document.getElementById('all-overview').style.display = 'block';
+  } else {
+    const sec = document.getElementById('day-' + day);
+    if (sec) sec.style.display = 'block';
+  }
+
+  // Scroll to top of main
+  document.querySelector('.day-nav').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+
+// Init — show day 1
+document.querySelectorAll('.day-section').forEach((s, i) => {
+  s.style.display = i === 0 ? 'block' : 'none';
+});
+</script>
+
+</body>
+</html>
